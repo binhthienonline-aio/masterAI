@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>7266 OMNI-INTELLIGENCE | Siêu Trợ Lý Phân Tích Đa Nguồn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050810;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.1), transparent 35%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.1), transparent 38%);
+      color: #f8fafc;
+    }
+    .glass-panel {
+      background: rgba(13, 20, 36, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #090d16;
+      font-weight: 800;
+    }
+    .btn-gold:hover { filter: brightness(1.07); }
+    .ai-markdown h1, .ai-markdown h2, .ai-markdown h3 {
+      color: #fbbf24;
+      font-weight: 800;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .ai-markdown p { margin-bottom: 0.55rem; line-height: 1.6; }
+    .ai-markdown ul, .ai-markdown ol { margin-left: 1.25rem; margin-bottom: 0.65rem; list-style-type: disc; }
+    .ai-markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 12px;
+      background: rgba(9, 14, 26, 0.85);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .ai-markdown th {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid rgba(71, 85, 105, 0.6);
+    }
+    .ai-markdown td {
+      padding: 7px 10px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      color: #e2e8f0;
+    }
+    .ai-markdown tr:nth-child(even) td { background: rgba(15, 23, 42, 0.55); }
+    .ai-markdown strong { color: #fef08a; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-14">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 text-sm">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 OMNI-INTELLIGENCE HUB</h1>
+          <p class="text-[11px] text-slate-400 truncate">Quét Mọi Link, Google Sheet, Biểu Mẫu, Excel & Phân Tích Siêu Trí Tuệ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 flex items-center gap-1.5 cursor-pointer transition">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Cấu hình API</span>
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- CỘT TRÁI (5 CỘT): KHO NẠP DỮ LIỆU ĐA NGUỒN -->
+    <div class="lg:col-span-5 space-y-4">
+
+      <!-- BƯỚC 1: NẠP FILE & LINK -->
+      <section class="glass-panel rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-database"></i> 1. Nạp Tài Liệu & Liên Kết
+          </h2>
+          <button onclick="importFrom7266Hub()" title="Lấy danh sách link sẵn có từ 7266 Workspace Hub" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 cursor-pointer transition">
+            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Lấy link từ 7266 Hub
+          </button>
+        </div>
+
+        <!-- Kéo thả File Excel / CSV / TXT -->
+        <label for="fileDropInput" class="block border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-xl p-4 text-center cursor-pointer bg-slate-900/60 transition">
+          <i class="fa-solid fa-file-excel text-2xl text-emerald-400 mb-1.5"></i>
+          <p class="text-xs font-bold text-slate-200">Bấm chọn hoặc kéo thả nhiều file vào đây</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Hỗ trợ: Excel (.xlsx, .xls), CSV, TXT, JSON, Markdown</p>
+          <input type="file" id="fileDropInput" multiple accept=".xlsx,.xls,.csv,.txt,.json,.md" onchange="handleLocalFiles(this.files)" class="hidden">
+        </label>
+
+        <!-- Dán nhiều Link -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">Dán nhiều Link (Google Sheet, Biểu mẫu, Docs, Web - mỗi dòng 1 link):</label>
+          <textarea id="urlListInput" rows="4" placeholder="https://docs.google.com/spreadsheets/d/...&#10;https://docs.google.com/forms/d/...&#10;https://..."
+            class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"></textarea>
+        </div>
+
+        <button onclick="scanAllSources()" id="btnScanNow" class="w-full btn-gold py-2.5 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer transition">
+          <i class="fa-solid fa-radar"></i>
+          <span>QUÉT TỔNG LỰC & KHÁM PHÁ DỮ LIỆU</span>
+        </button>
+      </section>
+
+      <!-- DANH SÁCH NGUỒN ĐÃ QUÉT -->
+      <section class="glass-panel rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+            Kho Dữ Liệu Đang Nạp (<span id="loadedCount" class="text-amber-400">0</span>)
+          </h3>
+          <button onclick="clearAllSources()" class="text-[11px] text-rose-400 hover:underline cursor-pointer">Xóa hết</button>
+        </div>
+        <div id="loadedSourcesList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+          <p class="text-xs text-slate-500 text-center py-6">Chưa có tài liệu nào được nạp. Hãy chọn file hoặc dán link ở trên.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- CỘT PHẢI (7 CỘT): SIÊU TRÍ TUỆ KHÁM PHÁ, ĐÀO SÂU & XUẤT DATA -->
+    <div class="lg:col-span-7 space-y-4">
+
+      <!-- BƯỚC 2: GỢI Ý KHÁM PHÁ THÔNG MINH SAU KHI QUÉT -->
+      <section id="discoverySection" class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Gợi Ý Khám Phá Thông Minh (Tự Sinh Theo File)
+          </h2>
+          <span id="scanSummaryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">Chờ quét dữ liệu</span>
+        </div>
+
+        <div id="autoOverviewBox" class="hidden bg-slate-900/90 border border-sky-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed"></div>
+
+        <div id="smartSuggestionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="col-span-full text-center py-4 text-xs text-slate-500">
+            Sau khi bấm <b>Quét tổng lực</b>, AI sẽ tự động đọc hiểu toàn bộ cột/dòng và đề xuất sẵn các nút phân tích chuyên sâu tại đây.
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 3: PHÂN TÍCH REALTIME & ĐÀO SÂU ĐA VÒNG -->
+      <section class="glass-panel rounded-2xl p-4 flex flex-col space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-microchip"></i> 3. Phân Tích Realtime & Đào Sâu Số Liệu
+          </h2>
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer">
+            <input type="checkbox" id="chkDeepDiveMode" checked class="accent-amber-500">
+            <span>Tự động đào sâu & phản biện chéo</span>
+          </label>
+        </div>
+
+        <!-- Khung hiển thị hội thoại & kết quả phân tích -->
+        <div id="chatOutputFeed" class="space-y-3 max-h-[460px] overflow-y-auto pr-1 min-h-[220px]">
+          <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+            <p class="font-bold text-amber-400 mb-1"><i class="fa-solid fa-crown mr-1"></i>Sẵn sàng phục vụ Ông Chủ!</p>
+            <p>Anh hãy nạp file Excel hoặc dán link Google Sheet / Biểu mẫu bên cột trái rồi bấm <b>Quét tổng lực</b>. Sau đó anh có thể gõ bất kỳ yêu cầu tổng hợp nào theo thời gian thực bên dưới.</p>
+          </div>
+        </div>
+
+        <!-- Ô nhập yêu cầu realtime -->
+        <form onsubmit="sendRealtimePrompt(event)" class="flex gap-2 pt-1">
+          <input type="text" id="realtimePromptInput" placeholder="Gõ yêu cầu tổng hợp realtime (VD: Lọc nhân viên chưa điền đủ ngày, xếp hạng doanh số, đối chiếu 2 sheet...)"
+            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+          <button type="submit" class="btn-gold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow cursor-pointer shrink-0 flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Phân tích</span>
+          </button>
+        </form>
+
+        <!-- BƯỚC 4: THANH XÁC NHẬN OK & XUẤT DATA CHUYÊN NGHIỆP -->
+        <div id="exportActionBar" class="hidden pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3">
+          <div>
+            <p class="text-xs font-extrabold text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Dữ liệu đã sẵn sàng xuất bản!</p>
+            <p class="text-[10px] text-slate-300">Xác nhận OK để xuất thành file báo cáo hoàn chỉnh.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportToExcelFile()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-file-excel"></i>
+              <span>Xuất Excel (.xlsx)</span>
+            </button>
+            <button onclick="exportToNewGoogleSheet()" class="px-3 py-2 rounded-xl text-xs font-extrabold btn-gold shadow cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-table"></i>
+              <span>Tạo Google Sheet Mới</span>
+            </button>
+            <button onclick="copyCleanReport()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>Copy Báo Cáo
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL CẤU HÌNH API -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel border border-amber-500/40 rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-gold-gradient"><i class="fa-solid fa-sliders mr-1.5"></i>Cấu Hình Kết Nối Siêu Trí Tuệ</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-amber-300 mb-1">1. Gemini API Key (Google AI Studio) *</label>
+          <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+          <p class="text-[10px] text-slate-400 mt-1">Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" class="text-sky-400 underline">aistudio.google.com/apikey</a> (lưu an toàn ngay trên trình duyệt của anh).</p>
+        </div>
+
+        <div>
+          <label class="block font-bold text-sky-300 mb-1">2. URL Web App Google Apps Script (/exec) để đọc Google Sheet & Form *</label>
+          <input type="url" id="cfgGasEngineUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">3. Mô hình AI xử lý</label>
+          <select id="cfgAiModel" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Siêu trí tuệ suy luận sâu nhất)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Tốc độ phản hồi cực nhanh)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 cursor-pointer">Đóng</button>
+        <button onclick="saveSettings()" class="btn-gold px-5 py-2 rounded-xl text-xs cursor-pointer">Lưu Cấu Hình</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // API Hub 7266 hiện tại của anh để lấy nhanh danh sách link
+    const HUB_7266_API = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzlDoRTWI1GAPDC_cLYWw/exec";
+
+    let LOADED_SOURCES = []; // { id, type, title, meta, content }
+    let CHAT_HISTORY = [];
+    let LAST_EXPORT_DATA = null;
+    let LAST_CLEAN_MARKDOWN = "";
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateApiDot();
+    });
+
+    function getConfig() {
+      return {
+        geminiKey: localStorage.getItem('7266_gemini_key') || '',
+        gasUrl: localStorage.getItem('7266_ai_engine_gas') || '',
+        model: localStorage.getItem('7266_ai_model') || 'gemini-2.5-pro'
+      };
+    }
+
+    function updateApiDot() {
+      const cfg = getConfig();
+      const dot = document.getElementById('apiStatusDot');
+      if (cfg.geminiKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+      }
+    }
+
+    function openSettingsModal() {
+      const cfg = getConfig();
+      document.getElementById('cfgGeminiKey').value = cfg.geminiKey;
+      document.getElementById('cfgGasEngineUrl').value = cfg.gasUrl;
+      document.getElementById('cfgAiModel').value = cfg.model;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      localStorage.setItem('7266_gemini_key', document.getElementById('cfgGeminiKey').value.trim());
+      localStorage.setItem('7266_ai_engine_gas', document.getElementById('cfgGasEngineUrl').value.trim());
+      localStorage.setItem('7266_ai_model', document.getElementById('cfgAiModel').value);
+      updateApiDot();
+      closeSettingsModal();
+      Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã lưu cấu hình AI!', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fbbf24' });
+    }
+
+    // 1. ĐỌC FILE EXCEL / CSV / TXT TRỰC TIẾP TRÊN TRÌNH DUYỆT
+    async function handleLocalFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      for (const file of fileList) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (['xlsx', 'xls', 'csv'].includes(ext)) {
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
+          let combined = [];
+          let totalRows = 0;
+
+          wb.SheetNames.forEach(sheetName => {
+            const ws = wb.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+            const validRows = rows.filter(r => r.some(c => String(c).trim() !== ""));
+            totalRows += validRows.length;
+            const tableTxt = validRows.slice(0, 1500).map(r => r.map(c => String(c).replace(/\n/g, " ").trim()).join(" | ")).join("\n");
+            combined.push(`--- SHEET: ${sheetName} (${validRows.length} dòng) ---\n${tableTxt}`);
+          });
+
+          addOrReplaceSource({
+            id: "file_" + file.name,
+            type: "EXCEL / CSV",
+            title: file.name,
+            meta: `${wb.SheetNames.length} sheet • ${totalRows} dòng`,
+            content: combined.join("\n\n").substring(0, 150000)
+          });
+        } else {
+          const text = await file.text();
+          addOrReplaceSource({
+            id: "file_" + file.name,
+            type: "TÀI LIỆU TEXT",
+            title: file.name,
+            meta: `${text.length} ký tự`,
+            content: text.substring(0, 120000)
+          });
+        }
+      }
+      renderLoadedSources();
+    }
+
+    // LẤY NHANH DANH SÁCH LINK TỪ 7266 WORKSPACE HUB
+    async function importFrom7266Hub() {
+      Swal.fire({ title: 'Đang lấy danh sách link từ 7266 Hub...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      try {
+        const res = await fetch(HUB_7266_API + "?action=getPublic&t=" + Date.now());
+        const json = await res.json();
+        const links = json.data || [];
+        if (links.length === 0) {
+          Swal.fire({ icon: 'info', title: 'Chưa có link công khai nào trên Hub', background: '#0f172a', color: '#fff' });
+          return;
+        }
+
+        const checkboxesHTML = links.map((l, idx) => `
+          <label class="flex items-start gap-2 p-2 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left cursor-pointer">
+            <input type="checkbox" class="hub-link-chk mt-1 accent-amber-500" value="${l.url}">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${l.tieuDe}</p>
+              <p class="text-[10px] text-amber-400">${l.danhMuc}</p>
+            </div>
+          </label>
+        `).join('');
+
+        const pick = await Swal.fire({
+          title: '<span class="text-amber-400 text-base font-extrabold">Chọn Link Từ 7266 Hub Để Quét</span>',
+          html: `<div class="max-h-72 overflow-y-auto space-y-1.5 pr-1">${checkboxesHTML}</div>`,
+          showCancelButton: true,
+          confirmButtonText: 'Nạp các link đã chọn',
+          cancelButtonText: 'Hủy',
+          confirmButtonColor: '#f59e0b',
+          background: '#0f172a',
+          color: '#fff',
+          preConfirm: () => Array.from(document.querySelectorAll('.hub-link-chk:checked')).map(el => el.value)
+        });
+
+        if (pick.isConfirmed && pick.value.length > 0) {
+          const box = document.getElementById('urlListInput');
+          const existing = box.value.trim();
+          box.value = (existing ? existing + "\n" : "") + pick.value.join("\n");
+          Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `Đã thêm ${pick.value.length} link vào hàng chờ quét!`, showConfirmButton: false, timer: 1500, background: '#0f172a', color: '#fbbf24' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Không lấy được link Hub', text: err.message, background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    function addOrReplaceSource(src) {
+      const idx = LOADED_SOURCES.findIndex(s => s.id === src.id);
+      if (idx >= 0) LOADED_SOURCES[idx] = src;
+      else LOADED_SOURCES.push(src);
+    }
+
+    function removeSource(id) {
+      LOADED_SOURCES = LOADED_SOURCES.filter(s => s.id !== id);
+      renderLoadedSources();
+    }
+
+    function clearAllSources() {
+      LOADED_SOURCES = [];
+      CHAT_HISTORY = [];
+      LAST_EXPORT_DATA = null;
+      document.getElementById('urlListInput').value = '';
+      document.getElementById('exportActionBar').classList.add('hidden');
+      renderLoadedSources();
+    }
+
+    function renderLoadedSources() {
+      document.getElementById('loadedCount').textContent = LOADED_SOURCES.length;
+      const container = document.getElementById('loadedSourcesList');
+      if (LOADED_SOURCES.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Chưa có tài liệu nào được nạp.</p>`;
+        return;
+      }
+      container.innerHTML = LOADED_SOURCES.map(s => `
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30">${s.type}</span>
+            <p class="text-xs font-bold text-white truncate mt-1">${s.title}</p>
+            <p class="text-[10px] text-slate-400 truncate">${s.meta}</p>
+          </div>
+          <button onclick="removeSource('${s.id.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-rose-500 text-slate-400 hover:text-white flex items-center justify-center shrink-0 cursor-pointer">
+            <i class="fa-solid fa-trash text-[10px]"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 2. QUÉT TỔNG LỰC & TỰ SINH GỢI Ý KHÁM PHÁ
+    async function scanAllSources() {
+      const cfg = getConfig();
+      if (!cfg.geminiKey) {
+        openSettingsModal();
+        Swal.fire({ icon: 'warning', title: 'Cần nhập Gemini API Key trước', text: 'Anh dán API Key miễn phí từ Google AI Studio vào để kích hoạt bộ não AI nhé.', background: '#0f172a', color: '#fff' });
+        return;
+      }
+
+      const rawUrls = document.getElementById('urlListInput').value
+        .split('\n')
+        .map(u => u.trim())
+        .filter(u => u.startsWith('http'));
+
+      if (rawUrls.length === 0 && LOADED_SOURCES.length === 0) {
+        Swal.fire({ icon: 'info', title: 'Chưa có file hoặc link nào', text: 'Anh hãy chọn file Excel hoặc dán ít nhất 1 đường link rồi bấm Quét nhé.', background: '#0f172a', color: '#fff' });
+        return;
+      }
+
+      Swal.fire({
+        title: 'Đang quét & giải mã toàn bộ dữ liệu...',
+        html: '<p class="text-xs text-slate-300">Đang trích xuất bảng biểu, cấu trúc cột và kích hoạt AI khám phá...</p>',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading(),
+        background: '#0f172a',
+        color: '#fff'
+      });
+
+      try {
+        // Nếu có link URL, gọi Apps Script để đọc nội dung thật
+        if (rawUrls.length > 0) {
+          if (!cfg.gasUrl) {
+            throw new Error("Anh chưa dán URL Google Apps Script (/exec) trong mục Cấu hình API để đọc Google Sheet/Link.");
+          }
+          const resp = await fetch(cfg.gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "fetchSources", urls: rawUrls })
+          });
+          const data = await resp.json();
+          if (data && data.sources) {
+            data.sources.forEach((src, i) => {
+              if (src.ok) {
+                addOrReplaceSource({
+                  id: "url_" + btoa(unescape(encodeURIComponent(src.url))).substring(0, 18) + i,
+                  type: src.type,
+                  title: src.title,
+                  meta: src.meta,
+                  content: src.content
+                });
+              } else {
+                Swal.fire({ toast: true, position: 'bottom-end', icon: 'error', title: `Lỗi đọc: ${src.meta}`, showConfirmButton: false, timer: 3000, background: '#0f172a', color: '#fff' });
+              }
+            });
+            renderLoadedSources();
+          }
+        }
+
+        if (LOADED_SOURCES.length === 0) {
+          throw new Error("Không trích xuất được dữ liệu hợp lệ từ các nguồn đã nhập.");
+        }
+
+        // Gọi Gemini phân tích tổng quan & sinh 5 gợi ý khám phá thông minh
+        const discoveryPrompt = `Bạn là Siêu Trí Tuệ Phân Tích Dữ Liệu Kinh Doanh & Vận Hành (7266 Omni-Intelligence).
+Hãy quét toàn bộ dữ liệu vừa nạp bên dưới và trả về ĐÚNG định dạng JSON sau (không bọc markdown):
+{
+  "overview": "Tóm tắt cực kỳ súc tích, sắc bén trong 3-4 câu về quy mô dữ liệu, các cột/trường quan trọng nhất và điểm đáng chú ý đầu tiên.",
+  "suggestions": [
+    { "title": "Tiêu đề nút gợi ý ngắn gọn (dưới 45 ký tự)", "prompt": "Câu lệnh phân tích chuyên sâu chi tiết để thực thi ngay khi bấm" }
+  ]
+}
+Tạo đúng 6 gợi ý khám phá giá trị nhất (bao gồm: tổng hợp KPI, tìm bất thường/sai sót, xếp hạng hiệu suất, đối chiếu chéo dữ liệu, dự báo/cảnh báo rủi ro, và xuất bảng báo cáo tổng hợp).`;
+
+        const aiRaw = await callGeminiEngine(discoveryPrompt, false);
+        const jsonMatch = aiRaw.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          const parsed = JSON.parse(jsonMatch[0]);
+          const overviewBox = document.getElementById('autoOverviewBox');
+          overviewBox.innerHTML = `<strong class="text-sky-400"><i class="fa-solid fa-eye mr-1"></i>Bức tranh tổng thể dữ liệu:</strong> ${parsed.overview}`;
+          overviewBox.classList.remove('hidden');
+
+          const grid = document.getElementById('smartSuggestionsGrid');
+          grid.innerHTML = (parsed.suggestions || []).map(sg => `
+            <button onclick="runSuggestedPrompt('${sg.prompt.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')"
+              class="text-left p-2.5 rounded-xl bg-slate-900/95 hover:bg-sky-500/15 border border-slate-700/80 hover:border-sky-400/60 transition cursor-pointer group">
+              <p class="text-xs font-extrabold text-amber-300 group-hover:text-sky-300 flex items-center justify-between gap-1">
+                <span>${sg.title}</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-60 group-hover:opacity-100"></i>
+              </p>
+              <p class="text-[10px] text-slate-400 line-clamp-2 mt-0.5">${sg.prompt}</p>
+            </button>
+          `).join('');
+        }
+
+        document.getElementById('scanSummaryBadge').textContent = `Đã quét ${LOADED_SOURCES.length} nguồn`;
+        document.getElementById('scanSummaryBadge').className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        CHAT_HISTORY = [];
+        Swal.close();
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi quét dữ liệu', text: err.message, background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    function runSuggestedPrompt(promptText) {
+      document.getElementById('realtimePromptInput').value = promptText;
+      sendRealtimePrompt(new Event('submit'));
+    }
+
+    // 3. PHÂN TÍCH REALTIME & ĐÀO SÂU ĐA VÒNG
+    async function sendRealtimePrompt(e) {
+      e.preventDefault();
+      const input = document.getElementById('realtimePromptInput');
+      const userQuery = input.value.trim();
+      if (!userQuery) return;
+
+      if (LOADED_SOURCES.length === 0) {
+        Swal.fire({ icon: 'warning', title: 'Chưa có dữ liệu để phân tích', text: 'Anh hãy nạp file hoặc link và bấm Quét tổng lực trước nhé.', background: '#0f172a', color: '#fff' });
+        return;
+      }
+
+      input.value = '';
+      appendChatBubble('USER', userQuery);
+
+      const loadingId = 'ai-loading-' + Date.now();
+      appendChatLoading(loadingId);
+
+      const isDeepDive = document.getElementById('chkDeepDiveMode').checked;
+      const systemRule = `Bạn là Siêu Trí Tuệ Phân Tích Dữ Liệu Kinh Doanh & Điều Hành Cấp Cao.
+Nhiệm vụ: Phân tích chính xác 100% dựa trên KHO DỮ LIỆU ĐÃ NẠP. Tuyệt đối không bịa số liệu.
+${isDeepDive ? 'CHẾ ĐỘ ĐÀO SÂU ĐANG BẬT: Sau khi trả lời trực diện yêu cầu, hãy tự động kiểm tra chéo các điểm mù/bất thường trong số liệu, chỉ ra hệ quả bậc hai và đề xuất 2 câu hỏi đào sâu tiếp theo.' : ''}
+
+QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
+1. Trình bày bằng tiếng Việt sắc bén, chuyên nghiệp, dùng bảng Markdown rõ ràng.
+2. Ở CUỐI CÙNG mỗi câu trả lời có số liệu/bảng tổng hợp, LUÔN đính kèm khối JSON chuẩn bên trong thẻ <EXPORT_DATA>...</EXPORT_DATA> để hệ thống xuất file Excel & Google Sheet cho người dùng:
+<EXPORT_DATA>
+{
+  "reportTitle": "Ten_Bao_Cao_Khong_Dau",
+  "sheets": [
+    {
+      "name": "Ten_Sheet_1",
+      "rows": [
+        ["Cột 1", "Cột 2", "Cột 3"],
+        ["Dữ liệu 1", "Dữ liệu 2", "Dữ liệu 3"]
+      ]
+    }
+  ]
+}
+</EXPORT_DATA>`;
+
+      CHAT_HISTORY.push({ role: 'user', text: userQuery });
+
+      try {
+        const rawReply = await callGeminiEngine(systemRule, true);
+        document.getElementById(loadingId)?.remove();
+
+        // Tách khối <EXPORT_DATA> ra khỏi phần hiển thị chat
+        const exportMatch = rawReply.match(/<EXPORT_DATA>([\s\S]*?)<\/EXPORT_DATA>/);
+        let cleanDisplay = rawReply.replace(/<EXPORT_DATA>[\s\S]*?<\/EXPORT_DATA>/g, '').trim();
+
+        if (exportMatch) {
+          try {
+            LAST_EXPORT_DATA = JSON.parse(exportMatch[1].trim());
+          } catch (jsonErr) {
+            LAST_EXPORT_DATA = null;
+          }
+        }
+
+        LAST_CLEAN_MARKDOWN = cleanDisplay;
+        CHAT_HISTORY.push({ role: 'model', text: cleanDisplay });
+        appendChatBubble('AI', cleanDisplay);
+
+        document.getElementById('exportActionBar').classList.remove('hidden');
+      } catch (err) {
+        document.getElementById(loadingId)?.remove();
+        appendChatBubble('AI', `❌ **Lỗi xử lý AI:** ${err.message}`);
+      }
+    }
+
+    async function callGeminiEngine(instructionText, includeChatHistory) {
+      const cfg = getConfig();
+      const corpus = LOADED_SOURCES.map((s, idx) =>
+        `=== NGUỒN ${idx + 1}: [${s.type}] ${s.title} (${s.meta}) ===\n${s.content}`
+      ).join("\n\n");
+
+      const fullPrompt = `${instructionText}\n\n================ KHO DỮ LIỆU ĐÃ QUÉT ================\n${corpus.substring(0, 350000)}`;
+
+      const contents = [];
+      if (includeChatHistory && CHAT_HISTORY.length > 1) {
+        CHAT_HISTORY.slice(0, -1).forEach(m => {
+          contents.push({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] });
+        });
+      }
+      const latestUserMsg = includeChatHistory && CHAT_HISTORY.length > 0 ? CHAT_HISTORY[CHAT_HISTORY.length - 1].text : "Hãy thực hiện yêu cầu trên.";
+      contents.push({
+        role: "user",
+        parts: [{ text: `${fullPrompt}\n\n================ YÊU CẦU HIỆN TẠI ================\n${latestUserMsg}` }]
+      });
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: contents,
+          generationConfig: { temperature: 0.2 }
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error ? data.error.message : "Lỗi kết nối Gemini API");
+      }
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || "Không nhận được phản hồi từ AI.";
+    }
+
+    function appendChatBubble(sender, text) {
+      const feed = document.getElementById('chatOutputFeed');
+      const div = document.createElement('div');
+      if (sender === 'USER') {
+        div.className = 'bg-amber-500/15 border border-amber-500/35 rounded-xl p-3 text-xs sm:text-sm text-amber-100 ml-6';
+        div.innerHTML = `<p class="text-[10px] font-extrabold uppercase text-amber-400 mb-0.5">Ông Chủ yêu cầu:</p><p>${text}</p>`;
+      } else {
+        div.className = 'bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 text-xs sm:text-[13px] text-slate-200 ai-markdown overflow-x-auto';
+        div.innerHTML = marked.parse(text);
+      }
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function appendChatLoading(id) {
+      const feed = document.getElementById('chatOutputFeed');
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'bg-slate-900/80 border border-sky-500/30 rounded-xl p-3 text-xs text-sky-300 flex items-center gap-2';
+      div.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-amber-400"></i><span>Siêu trí tuệ đang đối chiếu dữ liệu và phân tích chuyên sâu...</span>`;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    // TRÍCH XUẤT BẢNG DỮ LIỆU ĐỂ XUẤT FILE (ƯU TIÊN JSON CHUẨN, DỰ PHÒNG QUÉT BẢNG HTML)
+    function getNormalizedExportPackage() {
+      if (LAST_EXPORT_DATA && LAST_EXPORT_DATA.sheets && LAST_EXPORT_DATA.sheets.length > 0) {
+        return LAST_EXPORT_DATA;
+      }
+      const tables = document.querySelectorAll('#chatOutputFeed table');
+      const sheets = [];
+      tables.forEach((tbl, idx) => {
+        const rows = [];
+        tbl.querySelectorAll('tr').forEach(tr => {
+          const cells = Array.from(tr.querySelectorAll('th, td')).map(td => td.innerText.trim());
+          if (cells.length > 0) rows.push(cells);
+        });
+        if (rows.length > 0) sheets.push({ name: `Du_Lieu_${idx + 1}`, rows });
+      });
+      return {
+        reportTitle: "Bao_Cao_Tong_Hop_7266",
+        sheets: sheets
+      };
+    }
+
+    // 4A. XUẤT FILE EXCEL (.XLSX) ĐA SHEET
+    function exportToExcelFile() {
+      const pkg = getNormalizedExportPackage();
+      const wb = XLSX.utils.book_new();
+
+      // Sheet 1: Báo cáo tóm tắt điều hành
+      const summaryLines = LAST_CLEAN_MARKDOWN.split('\n').map(line => [line.replace(/[#*`]/g, '').trim()]).filter(r => r[0] !== '');
+      const wsSummary = XLSX.utils.aoa_to_sheet([
+        ["BÁO CÁO PHÂN TÍCH & TỔNG HỢP SIÊU TRÍ TUỆ - 7266"],
+        ["Ngày xuất: " + new Date().toLocaleString('vi-VN')],
+        [""],
+        ...summaryLines
+      ]);
+      wsSummary['!cols'] = [{ wch: 110 }];
+      XLSX.utils.book_append_sheet(wb, wsSummary, "Tong_Quan_AI");
+
+      // Các sheet dữ liệu chi tiết
+      (pkg.sheets || []).forEach((sh, i) => {
+        const ws = XLSX.utils.aoa_to_sheet(sh.rows);
+        const safeSheetName = String(sh.name || `Bang_${i + 1}`).replace(/[\\\/\?\*\[\]:]/g, '_').substring(0, 30);
+        XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+      });
+
+      const fileName = `${pkg.reportTitle || 'Bao_Cao_7266'}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+
+      Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `Đã tải xuống ${fileName}!`, showConfirmButton: false, timer: 2000, background: '#0f172a', color: '#fbbf24' });
+    }
+
+    // 4B. TẠO THẲNG GOOGLE SHEET MỚI TRÊN GOOGLE DRIVE
+    async function exportToNewGoogleSheet() {
+      const cfg = getConfig();
+      if (!cfg.gasUrl) {
+        openSettingsModal();
+        return;
+      }
+      const pkg = getNormalizedExportPackage();
+      Swal.fire({ title: 'Đang tạo Google Sheet chuyên nghiệp trên Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+
+      try {
+        const res = await fetch(cfg.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "exportGoogleSheet",
+            title: `${pkg.reportTitle || 'Bao_Cao_7266'} (${new Date().toLocaleDateString('vi-VN')})`,
+            summary: LAST_CLEAN_MARKDOWN.replace(/[#*`]/g, ''),
+            tables: pkg.sheets || []
+          })
+        });
+        const out = await res.json();
+        if (out && out.success) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Đã xuất Google Sheet thành công!',
+            html: `<p class="text-xs text-slate-300 mb-3">File <b>${out.title}</b> đã được lưu vào Google Drive của anh.</p>
+                   <a href="${out.url}" target="_blank" class="inline-block px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">Mở Google Sheet Ngay</a>`,
+            showConfirmButton: false,
+            showCloseButton: true,
+            background: '#0f172a',
+            color: '#fff'
+          });
+        } else {
+          throw new Error(out.message || "Lỗi tạo Google Sheet");
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi xuất Google Sheet', text: err.message, background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    function copyCleanReport() {
+      const clean = LAST_CLEAN_MARKDOWN.replace(/[#*`]/g, '').trim();
+      navigator.clipboard.writeText(clean);
+      Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã sao chép báo cáo sạch!', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fff' });
+    }
+  </script>
+</body>
+</html>
