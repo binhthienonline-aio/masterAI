@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>7266 OMNI-INTELLIGENCE | Siêu Trợ Lý Phân Tích Đa Nguồn</title>
+  <title>Siêu Trợ Lý Phân Tích Đa Nguồn</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -80,7 +80,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 OMNI-INTELLIGENCE HUB</h1>
-          <p class="text-[11px] text-slate-400 truncate">Quét Mọi Link, Google Sheet, Biểu Mẫu, Excel & Phân Tích Siêu Trí Tuệ</p>
+          <p class="text-[11px] text-slate-400 truncate">Quét Mọi Link, Google Sheet, Biểu Mẫu, Excel, Ảnh & Văn Bản Trực Tiếp</p>
         </div>
       </div>
 
@@ -100,27 +100,77 @@
     <!-- CỘT TRÁI (5 CỘT): KHO NẠP DỮ LIỆU ĐA NGUỒN -->
     <div class="lg:col-span-5 space-y-4">
 
-      <!-- BƯỚC 1: NẠP FILE & LINK -->
+      <!-- BƯỚC 1: NẠP FILE, LINK & HỘP THOẠI DÁN NỘI DUNG -->
       <section class="glass-panel rounded-2xl p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-database"></i> 1. Nạp Tài Liệu & Liên Kết
+            <i class="fa-solid fa-database"></i> 1. Nạp Tài Liệu, Link & Văn Bản
           </h2>
           <button onclick="importFrom7266Hub()" title="Lấy danh sách link sẵn có từ 7266 Workspace Hub" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 cursor-pointer transition">
-            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Lấy link từ 7266 Hub
+            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Lấy link 7266 Hub
           </button>
         </div>
 
-        <label for="fileDropInput" class="block border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-xl p-4 text-center cursor-pointer bg-slate-900/60 transition">
-          <i class="fa-solid fa-file-excel text-2xl text-emerald-400 mb-1.5"></i>
-          <p class="text-xs font-bold text-slate-200">Bấm chọn hoặc kéo thả nhiều file vào đây</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Hỗ trợ: Excel (.xlsx, .xls), CSV, TXT, JSON, Markdown</p>
-          <input type="file" id="fileDropInput" multiple accept=".xlsx,.xls,.csv,.txt,.json,.md" onchange="handleLocalFiles(this.files)" class="hidden">
+        <!-- KÉO THẢ FILE -->
+        <label for="fileDropInput" class="block border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-xl p-3.5 text-center cursor-pointer bg-slate-900/60 transition">
+          <i class="fa-solid fa-file-excel text-xl text-emerald-400 mb-1"></i>
+          <p class="text-xs font-bold text-slate-200">Chọn / kéo thả File (Excel, CSV, TXT, JSON, Ảnh)</p>
+          <input type="file" id="fileDropInput" multiple accept=".xlsx,.xls,.csv,.txt,.json,.md,image/*" onchange="handleLocalFiles(this.files)" class="hidden">
         </label>
 
+        <!-- HỘP THOẠI DÁN NỘI DUNG TRỰC TIẾP (COP & DÁN NHANH) -->
+        <div class="bg-slate-900/80 border border-amber-500/30 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1">
+              <i class="fa-solid fa-paste"></i> Hộp thoại dán nội dung / tin nhắn / ảnh (Ctrl+V):
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="pasteFromClipboardToBox()" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer transition">
+                <i class="fa-regular fa-clipboard mr-1"></i>Dán nhanh
+              </button>
+              <button type="button" onclick="clearDirectPasteBox()" class="px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-rose-400 cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+
+          <input type="text" id="directPasteTitleInput" placeholder="Đặt tên nguồn dữ liệu (tùy chọn, VD: Báo cáo Zalo ca sáng...)"
+            class="w-full bg-slate-950/90 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+
+          <textarea id="directPasteTextInput" rows="4" onpaste="handlePasteEventOnBox(event)"
+            placeholder="Copy đoạn chat Zalo, bảng số liệu từ Excel/Web, email, ghi chú hoặc Ctrl+V ảnh chụp màn hình vào thẳng ô này..."
+            class="w-full bg-slate-950/90 border border-slate-700/80 rounded-lg p-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"></textarea>
+
+          <!-- PREVIEW ẢNH DÁN TỪ CLIPBOARD -->
+          <div id="pastedImagePreviewBox" class="hidden flex items-center justify-between gap-2 bg-slate-950 border border-sky-500/40 rounded-lg p-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img id="pastedImageThumb" src="" alt="Ảnh đã dán" class="w-10 h-10 object-cover rounded border border-slate-700 shrink-0">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-sky-300 truncate">Đã nhận ảnh từ Clipboard!</p>
+                <p id="pastedImageMeta" class="text-[10px] text-slate-400 truncate">Sẵn sàng nạp để AI đọc chữ & phân tích</p>
+              </div>
+            </div>
+            <button type="button" onclick="removePendingPastedImage()" class="text-xs text-rose-400 hover:text-rose-300 px-2 cursor-pointer">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" onclick="commitDirectPasteToPool(false)" class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/35 cursor-pointer transition flex items-center justify-center gap-1">
+              <i class="fa-solid fa-plus"></i>
+              <span>Thêm vào kho</span>
+            </button>
+            <button type="button" onclick="commitDirectPasteToPool(true)" class="py-1.5 px-2.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer transition flex items-center justify-center gap-1">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Nạp & Phân tích ngay</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DÁN NHIỀU LINK -->
         <div>
           <label class="block text-[11px] font-bold text-slate-300 mb-1">Dán nhiều Link (Google Sheet, Biểu mẫu, Docs, Web - mỗi dòng 1 link):</label>
-          <textarea id="urlListInput" rows="4" placeholder="https://docs.google.com/spreadsheets/d/...&#10;https://docs.google.com/forms/d/...&#10;https://..."
+          <textarea id="urlListInput" rows="3" placeholder="https://docs.google.com/spreadsheets/d/...&#10;https://docs.google.com/forms/d/..."
             class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"></textarea>
         </div>
 
@@ -142,7 +192,7 @@
           </div>
         </div>
         <div id="loadedSourcesList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
-          <p class="text-xs text-slate-500 text-center py-6">Chưa có tài liệu nào được nạp. Hãy chọn file hoặc dán link ở trên.</p>
+          <p class="text-xs text-slate-500 text-center py-6">Chưa có tài liệu nào được nạp. Hãy chọn file, dán nội dung hoặc dán link ở trên.</p>
         </div>
       </section>
     </div>
@@ -154,7 +204,7 @@
       <section id="discoverySection" class="glass-panel rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Gợi Ý Khám Phá Thông Minh (Tự Sinh Theo File)
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Gợi Ý Khám Phá Thông Minh (Tự Sinh Theo Dữ Liệu)
           </h2>
           <span id="scanSummaryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">Chờ quét dữ liệu</span>
         </div>
@@ -163,7 +213,7 @@
 
         <div id="smartSuggestionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="col-span-full text-center py-4 text-xs text-slate-500">
-            Sau khi bấm <b>Quét tổng lực</b>, AI sẽ tự động đọc hiểu toàn bộ cột/dòng và đề xuất sẵn các nút phân tích chuyên sâu tại đây.
+            Sau khi nạp nội dung hoặc bấm <b>Quét tổng lực</b>, AI sẽ tự động đọc hiểu toàn bộ cột/dòng và đề xuất sẵn các nút phân tích chuyên sâu tại đây.
           </div>
         </div>
       </section>
@@ -172,28 +222,36 @@
       <section class="glass-panel rounded-2xl p-4 flex flex-col space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
           <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-microchip"></i> 3. Phân Tích Realtime & Đào Sâu Số Liệu
+            <i class="fa-solid fa-microchip"></i> 3. Hộp Thoại Phân Tích Realtime & Đào Sâu Số Liệu
           </h2>
-          <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer">
-            <input type="checkbox" id="chkDeepDiveMode" checked class="accent-amber-500">
-            <span>Tự động đào sâu & phản biện chéo</span>
-          </label>
+          <div class="flex items-center gap-2">
+            <button onclick="copyLatestAiResponse()" title="Sao chép kết quả phân tích mới nhất" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition">
+              <i class="fa-regular fa-copy mr-1"></i>Copy kết quả
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer">
+              <input type="checkbox" id="chkDeepDiveMode" checked class="accent-amber-500">
+              <span>Tự động đào sâu & phản biện</span>
+            </label>
+          </div>
         </div>
 
         <div id="chatOutputFeed" class="space-y-3 max-h-[460px] overflow-y-auto pr-1 min-h-[220px]">
           <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
             <p class="font-bold text-amber-400 mb-1"><i class="fa-solid fa-crown mr-1"></i>Sẵn sàng phục vụ Ông Chủ!</p>
-            <p>Anh hãy nạp file Excel hoặc dán link Google Sheet / Biểu mẫu bên cột trái rồi bấm <b>Quét tổng lực</b>. Sau đó anh có thể gõ bất kỳ yêu cầu tổng hợp nào theo thời gian thực bên dưới.</p>
+            <p>Anh có thể <b>copy & dán trực tiếp</b> đoạn chat Zalo, bảng số liệu, ảnh chụp màn hình vào hộp thoại bên cột trái (hoặc dán file Excel / Google Sheet), sau đó gõ bất kỳ yêu cầu phân tích nào ở khung bên dưới.</p>
           </div>
         </div>
 
-        <form onsubmit="sendRealtimePrompt(event)" class="flex gap-2 pt-1">
-          <input type="text" id="realtimePromptInput" placeholder="Gõ yêu cầu tổng hợp realtime (VD: Lọc nhân viên chưa điền đủ ngày, xếp hạng doanh số, đối chiếu 2 sheet...)"
-            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
-          <button type="submit" class="btn-gold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow cursor-pointer shrink-0 flex items-center gap-1.5">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Phân tích</span>
-          </button>
+        <form onsubmit="sendRealtimePrompt(event)" class="space-y-2 pt-1">
+          <div class="flex gap-2 items-end">
+            <textarea id="realtimePromptInput" rows="2" onkeydown="handlePromptKeydown(event)"
+              placeholder="Gõ hoặc dán (Ctrl+V) yêu cầu phân tích realtime vào đây... (Nhấn Enter để gửi, Shift+Enter để xuống dòng)"
+              class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none resize-y"></textarea>
+            <button type="submit" class="btn-gold px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer shrink-0 flex items-center gap-1.5">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Phân tích</span>
+            </button>
+          </div>
         </form>
 
         <!-- BƯỚC 4: THANH XÁC NHẬN OK & XUẤT DATA CHUYÊN NGHIỆP -->
@@ -266,7 +324,6 @@
 
   <script>
     const HUB_7266_API = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzlDoRTWI1GAPDC_cLYWw/exec";
-    // Dán URL Web App Google Apps Script (/exec) của anh vào giữa 2 dấu nháy dưới đây để cố định vĩnh viễn:
     const DEFAULT_GAS_URL = "";
 
     let LOADED_SOURCES = [];
@@ -276,6 +333,7 @@
     let DETECTED_MODEL_CACHE = "";
     let ACTIVE_ABORT = null;
     let TIMER_INTERVAL = null;
+    let PENDING_PASTED_IMAGE = null; // { mimeType, base64, sizeKB }
 
     window.addEventListener('DOMContentLoaded', async () => {
       const savedModel = localStorage.getItem('7266_ai_model');
@@ -381,6 +439,160 @@
       Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã lưu cấu hình AI trên trình duyệt!', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fbbf24' });
     }
 
+    // ================= XỬ LÝ HỘP THOẠI DÁN NỘI DUNG & CLIPBOARD =================
+    function fileToBase64(fileOrBlob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const base64 = dataUrl.split(',')[1];
+          resolve({ base64, dataUrl });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(fileOrBlob);
+      });
+    }
+
+    async function setPendingPastedImage(blob, mimeType) {
+      const { base64, dataUrl } = await fileToBase64(blob);
+      const sizeKB = Math.round((base64.length * 3) / 4 / 1024);
+      PENDING_PASTED_IMAGE = { mimeType: mimeType || 'image/png', base64, sizeKB };
+
+      document.getElementById('pastedImageThumb').src = dataUrl;
+      document.getElementById('pastedImageMeta').textContent = `Định dạng ${PENDING_PASTED_IMAGE.mimeType} • ~${sizeKB} KB`;
+      document.getElementById('pastedImagePreviewBox').classList.remove('hidden');
+    }
+
+    function removePendingPastedImage() {
+      PENDING_PASTED_IMAGE = null;
+      document.getElementById('pastedImagePreviewBox').classList.add('hidden');
+      document.getElementById('pastedImageThumb').src = '';
+    }
+
+    async function handlePasteEventOnBox(e) {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          e.preventDefault();
+          const blob = item.getAsFile();
+          if (blob) await setPendingPastedImage(blob, item.type);
+          break;
+        }
+      }
+    }
+
+    async function pasteFromClipboardToBox() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.read) {
+          const clipItems = await navigator.clipboard.read();
+          for (const item of clipItems) {
+            const imgType = item.types.find(t => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await item.getType(imgType);
+              await setPendingPastedImage(blob, imgType);
+              Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã dán ảnh từ Clipboard!', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#38bdf8' });
+              return;
+            }
+          }
+        }
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          const box = document.getElementById('directPasteTextInput');
+          box.value = box.value.trim() ? (box.value.trim() + "\n\n" + text.trim()) : text.trim();
+          Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `Đã dán ${text.trim().length} ký tự vào hộp thoại!`, showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fbbf24' });
+        } else {
+          Swal.fire({ toast: true, position: 'bottom-end', icon: 'info', title: 'Clipboard hiện đang trống.', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fff' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'info', title: 'Trình duyệt chặn đọc Clipboard tự động', text: 'Anh bấm chuột vào khung và nhấn Ctrl + V để dán trực tiếp nhé.', background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    function clearDirectPasteBox() {
+      document.getElementById('directPasteTitleInput').value = '';
+      document.getElementById('directPasteTextInput').value = '';
+      removePendingPastedImage();
+    }
+
+    async function commitDirectPasteToPool(runScanImmediately = false) {
+      const rawText = document.getElementById('directPasteTextInput').value.trim();
+      const customTitle = document.getElementById('directPasteTitleInput').value.trim();
+
+      if (!rawText && !PENDING_PASTED_IMAGE) {
+        Swal.fire({ icon: 'warning', title: 'Hộp thoại đang trống', text: 'Anh hãy dán nội dung văn bản, bảng số liệu hoặc ảnh chụp màn hình vào ô trước nhé.', background: '#0f172a', color: '#fff' });
+        return;
+      }
+
+      const nowTag = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      if (rawText) {
+        const lineCount = rawText.split('\n').length;
+        const firstLinePreview = rawText.split('\n')[0].substring(0, 32).replace(/[^\w\sÀ-ỹ]/g, '').trim();
+        const title = customTitle || (firstLinePreview ? `Nội dung dán: ${firstLinePreview}...` : `Văn bản dán trực tiếp (${nowTag})`);
+
+        addOrReplaceSource({
+          id: "paste_txt_" + Date.now(),
+          url: "",
+          type: "VĂN BẢN DÁN",
+          title: title,
+          meta: `${lineCount} dòng • ${rawText.length} ký tự`,
+          content: rawText.substring(0, 150000)
+        });
+      }
+
+      if (PENDING_PASTED_IMAGE) {
+        const imgTitle = customTitle ? `${customTitle} (Ảnh)` : `Ảnh chụp màn hình (${nowTag})`;
+        addOrReplaceSource({
+          id: "paste_img_" + Date.now(),
+          url: "",
+          type: "HÌNH ẢNH / OCR",
+          title: imgTitle,
+          meta: `${PENDING_PASTED_IMAGE.mimeType} • ~${PENDING_PASTED_IMAGE.sizeKB} KB`,
+          content: `[HÌNH ẢNH ĐÍNH KÈM: ${imgTitle}]`,
+          imageData: {
+            mimeType: PENDING_PASTED_IMAGE.mimeType,
+            base64: PENDING_PASTED_IMAGE.base64
+          }
+        });
+      }
+
+      renderLoadedSources();
+      clearDirectPasteBox();
+
+      if (runScanImmediately) {
+        await scanAllSources(false);
+      } else {
+        Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã nạp nội dung vào Kho dữ liệu!', showConfirmButton: false, timer: 1500, background: '#0f172a', color: '#fbbf24' });
+      }
+    }
+
+    // ================= XỬ LÝ PHÍM HỘP THOẠI CHAT & COPY KẾT QUẢ =================
+    function handlePromptKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendRealtimePrompt(new Event('submit'));
+      }
+    }
+
+    function copyBubbleText(btn) {
+      const bubble = btn.closest('.chat-bubble-item');
+      if (!bubble) return;
+      const rawText = bubble.getAttribute('data-raw-text') || bubble.innerText;
+      navigator.clipboard.writeText(rawText.trim());
+      Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã sao chép nội dung!', showConfirmButton: false, timer: 1300, background: '#0f172a', color: '#fbbf24' });
+    }
+
+    function copyLatestAiResponse() {
+      if (!LAST_CLEAN_MARKDOWN) {
+        Swal.fire({ toast: true, position: 'bottom-end', icon: 'info', title: 'Chưa có kết quả AI để sao chép.', showConfirmButton: false, timer: 1300, background: '#0f172a', color: '#fff' });
+        return;
+      }
+      navigator.clipboard.writeText(LAST_CLEAN_MARKDOWN.trim());
+      Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã sao chép toàn bộ kết quả phân tích!', showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fbbf24' });
+    }
+
+    // ================= TIMEOUT & TIẾN TRÌNH =================
     async function fetchWithTimeout(url, options = {}, timeoutMs = 45000) {
       ACTIVE_ABORT = new AbortController();
       const id = setTimeout(() => {
@@ -452,12 +664,25 @@
       if (el) el.textContent = newStepText;
     }
 
+    // ================= XỬ LÝ FILE & HUB =================
     async function handleLocalFiles(fileList) {
       if (!fileList || fileList.length === 0) return;
 
       for (const file of fileList) {
         const ext = file.name.split('.').pop().toLowerCase();
-        if (['xlsx', 'xls', 'csv'].includes(ext)) {
+        if (file.type.startsWith('image/')) {
+          const { base64 } = await fileToBase64(file);
+          const sizeKB = Math.round(file.size / 1024);
+          addOrReplaceSource({
+            id: "file_img_" + file.name,
+            url: "",
+            type: "HÌNH ẢNH / OCR",
+            title: file.name,
+            meta: `${file.type} • ${sizeKB} KB`,
+            content: `[HÌNH ẢNH FILE: ${file.name}]`,
+            imageData: { mimeType: file.type, base64 }
+          });
+        } else if (['xlsx', 'xls', 'csv'].includes(ext)) {
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(buf, { type: 'array' });
           let combined = [];
@@ -591,10 +816,22 @@
             return '--- SHEET:' + lines.slice(0, 38).join('\n') + (lines.length > 38 ? `\n... (còn ${lines.length - 38} dòng khác)` : '');
           }).join('\n\n');
         } else {
-          compactContent = s.content.split('\n').slice(0, 60).join('\n');
+          compactContent = s.content.split('\n').slice(0, 80).join('\n');
         }
         return `=== NGUỒN ${idx + 1}: [${s.type}] ${s.title} (${s.meta}) ===\n${compactContent.substring(0, 14000)}`;
       }).join('\n\n').substring(0, 32000);
+    }
+
+    function collectImageParts() {
+      return LOADED_SOURCES
+        .filter(s => s.imageData && s.imageData.base64)
+        .slice(0, 5)
+        .map(s => ({
+          inlineData: {
+            mimeType: s.imageData.mimeType,
+            data: s.imageData.base64
+          }
+        }));
     }
 
     async function scanAllSources(forceReloadUrls = false) {
@@ -605,13 +842,19 @@
         return;
       }
 
+      // Tự động nạp luôn nội dung đang gõ dở trong hộp thoại dán nếu anh chưa bấm "Thêm vào kho"
+      const pendingPasteText = document.getElementById('directPasteTextInput').value.trim();
+      if (pendingPasteText || PENDING_PASTED_IMAGE) {
+        await commitDirectPasteToPool(false);
+      }
+
       const rawUrls = document.getElementById('urlListInput').value
         .split('\n')
         .map(u => u.trim())
         .filter(u => u.startsWith('http'));
 
       if (rawUrls.length === 0 && LOADED_SOURCES.length === 0) {
-        Swal.fire({ icon: 'info', title: 'Chưa có file hoặc link nào', text: 'Anh hãy chọn file Excel hoặc dán ít nhất 1 đường link rồi bấm Quét nhé.', background: '#0f172a', color: '#fff' });
+        Swal.fire({ icon: 'info', title: 'Chưa có dữ liệu nào', text: 'Anh hãy dán nội dung vào hộp thoại, chọn file hoặc dán link rồi bấm Quét nhé.', background: '#0f172a', color: '#fff' });
         return;
       }
 
@@ -663,14 +906,14 @@
         updateProgressStep('Bước 2/2: Siêu trí tuệ đang tóm tắt cấu trúc & sinh 6 gợi ý khám phá...');
 
         const discoveryPrompt = `Bạn là Siêu Trí Tuệ Phân Tích Dữ Liệu Kinh Doanh & Vận Hành (7266 Omni-Intelligence).
-Dựa trên mẫu cấu trúc các sheet và cột bên dưới, hãy trả về ĐÚNG định dạng JSON sau (không bọc markdown):
+Dựa trên dữ liệu văn bản, bảng tính hoặc hình ảnh đính kèm bên dưới, hãy trả về ĐÚNG định dạng JSON sau (không bọc markdown):
 {
-  "overview": "Tóm tắt cực kỳ súc tích, sắc bén trong 3-4 câu về quy mô dữ liệu, các sheet/cột quan trọng nhất và điểm đáng chú ý đầu tiên.",
+  "overview": "Tóm tắt cực kỳ súc tích, sắc bén trong 3-4 câu về quy mô dữ liệu, các nội dung/cột quan trọng nhất và điểm đáng chú ý đầu tiên.",
   "suggestions": [
     { "title": "Tiêu đề nút gợi ý ngắn gọn (dưới 45 ký tự)", "prompt": "Câu lệnh phân tích chuyên sâu chi tiết để thực thi ngay khi bấm" }
   ]
 }
-Tạo đúng 6 gợi ý khám phá giá trị nhất (bao gồm: tổng hợp KPI, tìm bất thường/sai sót, xếp hạng hiệu suất, đối chiếu chéo dữ liệu, dự báo/cảnh báo rủi ro, và xuất bảng báo cáo tổng hợp).`;
+Tạo đúng 6 gợi ý khám phá giá trị nhất (bao gồm: tổng hợp KPI/ý chính, tìm bất thường/sai sót, xếp hạng hiệu suất, đối chiếu chéo dữ liệu, dự báo/cảnh báo rủi ro, và xuất bảng báo cáo tổng hợp).`;
 
         const compactCorpus = buildCompactDiscoveryCorpus();
         const aiRaw = await callGeminiEngine(discoveryPrompt, false, compactCorpus, true);
@@ -716,9 +959,10 @@ Tạo đúng 6 gợi ý khám phá giá trị nhất (bao gồm: tổng hợp KP
       const userQuery = input.value.trim();
       if (!userQuery) return;
 
-      if (LOADED_SOURCES.length === 0) {
-        Swal.fire({ icon: 'warning', title: 'Chưa có dữ liệu để phân tích', text: 'Anh hãy nạp file hoặc link và bấm Quét tổng lực trước nhé.', background: '#0f172a', color: '#fff' });
-        return;
+      // Nếu chưa nạp nguồn nào nhưng trong hộp thoại dán đang có dữ liệu thì tự nạp luôn
+      const pendingPasteText = document.getElementById('directPasteTextInput').value.trim();
+      if (pendingPasteText || PENDING_PASTED_IMAGE) {
+        await commitDirectPasteToPool(false);
       }
 
       input.value = '';
@@ -728,8 +972,10 @@ Tạo đúng 6 gợi ý khám phá giá trị nhất (bao gồm: tổng hợp KP
       appendChatLoading(loadingId);
 
       const isDeepDive = document.getElementById('chkDeepDiveMode').checked;
-      const systemRule = `Bạn là Siêu Trí Tuệ Phân Tích Dữ Liệu Kinh Doanh & Điều Hành Cấp Cao.
-Nhiệm vụ: Phân tích chính xác 100% dựa trên KHO DỮ LIỆU ĐÃ NẠP. Tuyệt đối không bịa số liệu.
+      const hasSources = LOADED_SOURCES.length > 0;
+
+      const systemRule = `Bạn là Siêu Trí Tuệ Phân Tích Dữ Liệu Kinh Doanh & Điều Hành Cấp Cao (7266 Omni-Intelligence).
+${hasSources ? 'Nhiệm vụ: Phân tích chính xác 100% dựa trên KHO DỮ LIỆU ĐÃ NẠP (bao gồm văn bản dán, bảng tính, link và hình ảnh đính kèm). Tuyệt đối không bịa số liệu.' : 'Người dùng đang dán trực tiếp nội dung hoặc đặt câu hỏi phân tích ngay trong hộp thoại. Hãy phân tích sâu sắc, trích xuất số liệu/bảng biểu rõ ràng từ nội dung đó.'}
 ${isDeepDive ? 'CHẾ ĐỘ ĐÀO SÂU ĐANG BẬT: Sau khi trả lời trực diện yêu cầu, hãy tự động kiểm tra chéo các điểm mù/bất thường trong số liệu, chỉ ra hệ quả bậc hai và đề xuất 2 câu hỏi đào sâu tiếp theo.' : ''}
 
 QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
@@ -753,9 +999,11 @@ QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
       CHAT_HISTORY.push({ role: 'user', text: userQuery });
 
       try {
-        const fullCorpus = LOADED_SOURCES.map((s, idx) =>
-          `=== NGUỒN ${idx + 1}: [${s.type}] ${s.title} (${s.meta}) ===\n${s.content}`
-        ).join("\n\n").substring(0, 160000);
+        const fullCorpus = hasSources
+          ? LOADED_SOURCES.map((s, idx) =>
+              `=== NGUỒN ${idx + 1}: [${s.type}] ${s.title} (${s.meta}) ===\n${s.content}`
+            ).join("\n\n").substring(0, 160000)
+          : "(Người dùng phân tích trực tiếp nội dung trong câu hỏi bên dưới)";
 
         const rawReply = await callGeminiEngine(systemRule, true, fullCorpus, false);
         document.getElementById(loadingId)?.remove();
@@ -784,6 +1032,10 @@ QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
 
     async function callGeminiEngine(instructionText, includeChatHistory, customCorpus, isFastDiscovery) {
       const cfg = getConfig();
+      if (!cfg.geminiKey) {
+        throw new Error("Anh chưa nhập Gemini API Key trong mục Cấu hình API.");
+      }
+
       const fullPrompt = `${instructionText}\n\n================ DỮ LIỆU ================\n${customCorpus}`;
 
       const contents = [];
@@ -793,10 +1045,14 @@ QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
         });
       }
       const latestUserMsg = includeChatHistory && CHAT_HISTORY.length > 0 ? CHAT_HISTORY[CHAT_HISTORY.length - 1].text : "Hãy thực hiện yêu cầu trên.";
-      contents.push({
-        role: "user",
-        parts: [{ text: `${fullPrompt}\n\n================ YÊU CẦU HIỆN TẠI ================\n${latestUserMsg}` }]
-      });
+
+      const userParts = [{ text: `${fullPrompt}\n\n================ YÊU CẦU HIỆN TẠI ================\n${latestUserMsg}` }];
+      const imgParts = collectImageParts();
+      if (imgParts.length > 0) {
+        userParts.push(...imgParts);
+      }
+
+      contents.push({ role: "user", parts: userParts });
 
       const defaultModels = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
       let candidates = cfg.model === 'AUTO_BEST'
@@ -829,15 +1085,37 @@ QUY TẮC ĐỊNH DẠNG BẮT BUỘC:
       throw new Error(lastErrorMsg);
     }
 
+    function escapeHtmlAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     function appendChatBubble(sender, text) {
       const feed = document.getElementById('chatOutputFeed');
       const div = document.createElement('div');
+      div.setAttribute('data-raw-text', text);
+
       if (sender === 'USER') {
-        div.className = 'bg-amber-500/15 border border-amber-500/35 rounded-xl p-3 text-xs sm:text-sm text-amber-100 ml-6';
-        div.innerHTML = `<p class="text-[10px] font-extrabold uppercase text-amber-400 mb-0.5">Ông Chủ yêu cầu:</p><p>${text}</p>`;
+        div.className = 'chat-bubble-item bg-amber-500/15 border border-amber-500/35 rounded-xl p-3 text-xs sm:text-sm text-amber-100 ml-6 relative group';
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p class="text-[10px] font-extrabold uppercase text-amber-400">Ông Chủ yêu cầu:</p>
+            <button onclick="copyBubbleText(this)" title="Copy nội dung này" class="px-2 py-0.5 rounded bg-slate-900/80 hover:bg-slate-800 text-[10px] text-amber-300 border border-amber-500/30 cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>Copy
+            </button>
+          </div>
+          <div class="whitespace-pre-wrap break-words">${escapeHtmlAttr(text)}</div>
+        `;
       } else {
-        div.className = 'bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 text-xs sm:text-[13px] text-slate-200 ai-markdown overflow-x-auto';
-        div.innerHTML = marked.parse(text);
+        div.className = 'chat-bubble-item bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 text-xs sm:text-[13px] text-slate-200 ai-markdown overflow-x-auto relative';
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5 mb-2">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-400"><i class="fa-solid fa-robot mr-1"></i>Phân tích từ Siêu Trí Tuệ</span>
+            <button onclick="copyBubbleText(this)" title="Copy toàn bộ câu trả lời này" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 border border-slate-600 cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>Copy nội dung
+            </button>
+          </div>
+          <div>${marked.parse(text)}</div>
+        `;
       }
       feed.appendChild(div);
       feed.scrollTop = feed.scrollHeight;
